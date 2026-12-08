@@ -99,7 +99,7 @@ const A={};
 const files=["level-westwood","shop-interior","shop-backdrop","level-background-clean","cadence-idle","cadence-walk-a","cadence-walk-b","cadence-jump","kaycee-sprite","aerith-sprite","lexy-portrait","cadence-portrait","kaycee-portrait","aerith-portrait","platform-stone","platform-ice","platform-fence","gift-red","gift-green","chest","coin","snowflake","icicles","snow-mound","tree","westwood-sign","snowman","spikes","preview-classic","preview-emerald","preview-snow","cadence-idle-emerald","cadence-idle-snow","cadence-idle-starlight","cadence-walk-a-emerald","cadence-walk-a-snow","cadence-walk-a-starlight","cadence-walk-b-emerald","cadence-walk-b-snow","cadence-walk-b-starlight","cadence-jump-emerald","cadence-jump-snow","cadence-jump-starlight","cadence-idle-peppermint","cadence-walk-a-peppermint","cadence-walk-b-peppermint","cadence-jump-peppermint","cadence-idle-winterberry","cadence-walk-a-winterberry","cadence-walk-b-winterberry","cadence-jump-winterberry","cadence-idle-aurora-cat","cadence-walk-a-aurora-cat","cadence-walk-b-aurora-cat","cadence-jump-aurora-cat","cadence-idle-snowy-lynx","cadence-walk-a-snowy-lynx","cadence-walk-b-snowy-lynx","cadence-jump-snowy-lynx",
 "hat-santa","hat-reindeer","hat-snowman","hat-elf","hat-penguin","hat-bear","hat-cat","hat-funny-reindeer",
 "charm-gingerbread","charm-tree","charm-snowflake","charm-snowman","charm-present","charm-star","charm-polar-bear","charm-santa","estate-home","westwood-mall","background-verlum","background-palm-lakes"];
-for(const f of files){A[f]=new Image();const outfitAsset=/^cadence-(idle|walk-a|walk-b|jump)-(peppermint|winterberry|aurora-cat|snowy-lynx)$/.test(f);A[f].src=(window.CADENCE_ART&&window.CADENCE_ART[f])||(outfitAsset?("artwork/outfits/"+f+".png"):("artwork/"+f+".png"));}
+for(const f of files){A[f]=new Image();const crispCadence=/^cadence-(idle|walk-a|walk-b|jump)(?:-(peppermint|winterberry|aurora-cat|snowy-lynx))?$/.test(f);A[f].src=crispCadence?("artwork/outfits/"+f+".png"):((window.CADENCE_ART&&window.CADENCE_ART[f])||("artwork/"+f+".png"));}
 const c=document.getElementById("game"),x=c.getContext("2d"),modal=document.getElementById("modal"),hint=document.getElementById("hint"),status=document.getElementById("status"),controls=document.getElementById("controls");
 const SAVE="cadence_christmas_jrpg_v3",defaults={presents:0,completed:[],digits:[],owned:["classic"],equipped:"classic",ownedHats:[],equippedHat:"",ownedKeychains:[],equippedKeychain:"",admin:false};
 let save;try{save={...defaults,...JSON.parse(localStorage.getItem(SAVE)||"{}")}}catch{save={...defaults}}
@@ -137,7 +137,7 @@ const shopStock={
 };
 function stockForShop(tab){const ids=shopStock[shopkeeper]?.[tab]||[];const source=tab==="outfits"?outfits:tab==="hats"?hats:keychains;return ids.map(id=>source.find(v=>v.id===id)).filter(Boolean)}
 const outfits=[
- {id:"classic",name:"Classic Christmas",cost:0,rarity:"Starter",desc:"Cadence's cosy red Christmas coat.",preview:"preview-classic"},
+ {id:"classic",name:"Classic Christmas",cost:0,rarity:"Starter",desc:"Cadence's cosy red Christmas coat.",preview:"cadence-idle"},
  {id:"emerald",name:"Evergreen Star",cost:32,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"preview-emerald"},
  {id:"snow",name:"Snow Princess",cost:48,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"preview-snow"},
  {id:"starlight",name:"Starlight Cloak",cost:80,rarity:"Legendary",desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"},
