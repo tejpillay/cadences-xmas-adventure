@@ -99,7 +99,7 @@ const A={};
 const files=["level-westwood","shop-interior","shop-backdrop","level-background-clean","cadence-idle","cadence-walk-a","cadence-walk-b","cadence-jump","kaycee-sprite","aerith-sprite","lexy-portrait","cadence-portrait","kaycee-portrait","aerith-portrait","platform-stone","platform-ice","platform-fence","gift-red","gift-green","chest","coin","snowflake","icicles","snow-mound","tree","westwood-sign","snowman","spikes","preview-classic","preview-emerald","preview-snow","cadence-idle-emerald","cadence-idle-snow","cadence-idle-starlight","cadence-walk-a-emerald","cadence-walk-a-snow","cadence-walk-a-starlight","cadence-walk-b-emerald","cadence-walk-b-snow","cadence-walk-b-starlight","cadence-jump-emerald","cadence-jump-snow","cadence-jump-starlight","cadence-idle-peppermint","cadence-walk-a-peppermint","cadence-walk-b-peppermint","cadence-jump-peppermint","cadence-idle-winterberry","cadence-walk-a-winterberry","cadence-walk-b-winterberry","cadence-jump-winterberry","cadence-idle-aurora-cat","cadence-walk-a-aurora-cat","cadence-walk-b-aurora-cat","cadence-jump-aurora-cat","cadence-idle-snowy-lynx","cadence-walk-a-snowy-lynx","cadence-walk-b-snowy-lynx","cadence-jump-snowy-lynx",
 "hat-santa","hat-reindeer","hat-snowman","hat-elf","hat-penguin","hat-bear","hat-cat","hat-funny-reindeer",
 "charm-gingerbread","charm-tree","charm-snowflake","charm-snowman","charm-present","charm-star","charm-polar-bear","charm-santa","estate-home","westwood-mall","background-verlum","background-palm-lakes"];
-for(const f of files){A[f]=new Image();const crispCadence=/^cadence-(idle|walk-a|walk-b|jump)(?:-(emerald|snow|starlight|peppermint|winterberry|aurora-cat|snowy-lynx))?$/.test(f);A[f].src=crispCadence?("artwork/outfits/"+f+".png"):((window.CADENCE_ART&&window.CADENCE_ART[f])||("artwork/"+f+".png"));}
+for(const f of files){A[f]=new Image();const crispCadence=/^cadence-(idle|walk-a|walk-b|jump)(?:-(emerald|snow|starlight|peppermint|winterberry|aurora-cat|snowy-lynx))?$/.test(f),cleanHat=/^hat-(penguin|bear|cat)$/.test(f);A[f].src=cleanHat?("artwork/hats/"+f+".png"):crispCadence?("artwork/outfits/"+f+".png"):((window.CADENCE_ART&&window.CADENCE_ART[f])||("artwork/"+f+".png"));}
 const c=document.getElementById("game"),x=c.getContext("2d"),modal=document.getElementById("modal"),hint=document.getElementById("hint"),status=document.getElementById("status"),controls=document.getElementById("controls");
 const SAVE="cadence_christmas_jrpg_v3",defaults={presents:0,completed:[],digits:[],owned:["classic"],equipped:"classic",ownedHats:[],equippedHat:"",ownedKeychains:[],equippedKeychain:"",admin:false};
 let save;try{save={...defaults,...JSON.parse(localStorage.getItem(SAVE)||"{}")}}catch{save={...defaults}}
@@ -336,12 +336,12 @@ function drawCadence(){
    // The enlarged sprite's head sits slightly right of the old centre point.
    // Individual sizes account for the very different artwork silhouettes.
    const hatSizes={
-     // Raised 10px from the previous calibration so the bands sit higher
-     // on Cadence's crown. Keep each hat's individual width/height/offset.
-     "hat-santa":[56,52,-25,6],"hat-reindeer":[62,54,-26,6],
-     "hat-snowman":[57,53,-26,6],"hat-elf":[58,53,-25,7],
-     "hat-penguin":[68,58,-27,5],"hat-bear":[68,50,-24,5],
-     "hat-cat":[66,51,-24,5],"hat-funny-reindeer":[70,56,-25,5]
+     // Fit each accessory to the enlarged sprite's 88×116 head proportions.
+   const hatSizes={
+     "hat-santa":[62,57,-20,6],"hat-reindeer":[68,59,-21,6],
+     "hat-snowman":[63,58,-21,6],"hat-elf":[64,58,-20,7],
+     "hat-penguin":[74,64,-22,5],"hat-bear":[74,55,-19,5],
+     "hat-cat":[72,56,-19,5],"hat-funny-reindeer":[78,62,-24,5]
    };
    const [wide,tall,yAdjust,xAdjust]=hatSizes[hat]||[60,52,-7,5];
    const hatX=sx+(sw-wide)/2+xAdjust;
