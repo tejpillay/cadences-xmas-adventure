@@ -113,44 +113,44 @@ save.completed=Array.isArray(save.completed)?save.completed:[];
 save.digits=Array.isArray(save.digits)?save.digits:[];
 const persist=()=>{localStorage.setItem(SAVE,JSON.stringify(save));status.textContent="🎁 "+save.presents+" presents"};
 const hats=[
- {id:"hat-santa",name:"Santa Hat",cost:12,rarity:"Uncommon",desc:"A classic red hat with fluffy white trim."},
- {id:"hat-reindeer",name:"Reindeer Antlers",cost:16,rarity:"Rare",desc:"Festive antlers with holly and a bright red bow."},
- {id:"hat-snowman",name:"Snowman Top Hat",cost:16,rarity:"Rare",desc:"A tiny snowman joins Cadence on every adventure."},
- {id:"hat-elf",name:"Cheeky Elf Hat",cost:12,rarity:"Uncommon",desc:"A curly green hat with a golden bell."},
- {id:"hat-penguin",name:"Penguin Hood",cost:20,rarity:"Rare",desc:"A cosy penguin hood for chilly adventures."},
- {id:"hat-bear",name:"Cuddle Bear Ears",cost:16,rarity:"Rare",desc:"Fluffy pink bear ears with a festive bow."},
- {id:"hat-cat",name:"Mischief Cat Ears",cost:64,rarity:"Legendary",desc:"A black cat-ear headband with a jingly bell."},
- {id:"hat-funny-reindeer",name:"Silly Reindeer",cost:24,rarity:"Legendary",desc:"A very silly reindeer hat with a wobbly tongue."},
- {id:"hat-frosted-beret",name:"Frosted Snow Beret",cost:28,rarity:"Rare",desc:"A soft cream beret with a sparkling snowflake pin."},
- {id:"hat-peppermint-bows",name:"Peppermint Bows",cost:24,rarity:"Uncommon",desc:"A matching pair of candy-swirl bows for Cadence's hair."},
- {id:"hat-blue-striker",name:"Blue Striker Headband",cost:36,rarity:"Rare",desc:"A bright blue sports headband with a flash of goal-scoring energy."},
- {id:"hat-scholar-cap",name:"Spellbook Scholar Cap",cost:32,rarity:"Rare",desc:"A midnight cap with a little star for a young magic student."},
- {id:"hat-night-agent",name:"Night Agent Fedora",cost:40,rarity:"Rare",desc:"A tiny navy fedora with a golden earpiece."},
+ {id:"hat-santa",name:"Santa Hat",cost:10,rarity:"Uncommon",desc:"A classic red hat with fluffy white trim."},
+ {id:"hat-reindeer",name:"Reindeer Antlers",cost:14,rarity:"Rare",desc:"Festive antlers with holly and a bright red bow."},
+ {id:"hat-snowman",name:"Snowman Top Hat",cost:14,rarity:"Rare",desc:"A tiny snowman joins Cadence on every adventure."},
+ {id:"hat-elf",name:"Cheeky Elf Hat",cost:10,rarity:"Uncommon",desc:"A curly green hat with a golden bell."},
+ {id:"hat-penguin",name:"Penguin Hood",cost:18,rarity:"Rare",desc:"A cosy penguin hood for chilly adventures."},
+ {id:"hat-bear",name:"Cuddle Bear Ears",cost:14,rarity:"Rare",desc:"Fluffy pink bear ears with a festive bow."},
+ {id:"hat-cat",name:"Mischief Cat Ears",cost:100,rarity:"Legendary",desc:"A black cat-ear headband with a jingly bell."},
+ {id:"hat-funny-reindeer",name:"Silly Reindeer",cost:80,rarity:"Legendary",desc:"A very silly reindeer hat with a wobbly tongue."},
+ {id:"hat-frosted-beret",name:"Frosted Snow Beret",cost:22,rarity:"Rare",desc:"A soft cream beret with a sparkling snowflake pin."},
+ {id:"hat-peppermint-bows",name:"Peppermint Bows",cost:18,rarity:"Uncommon",desc:"A matching pair of candy-swirl bows for Cadence's hair."},
+ {id:"hat-blue-striker",name:"Blue Striker Headband",cost:28,rarity:"Rare",desc:"A bright blue sports headband with a flash of goal-scoring energy."},
+ {id:"hat-scholar-cap",name:"Spellbook Scholar Cap",cost:26,rarity:"Rare",desc:"A midnight cap with a little star for a young magic student."},
+ {id:"hat-night-agent",name:"Night Agent Fedora",cost:34,rarity:"Rare",desc:"A tiny navy fedora with a golden earpiece."},
  {id:"hat-violet-circlet",name:"Violet Energy Circlet",cost:84,rarity:"Legendary",desc:"A glowing purple circlet wrapped in harmless sparkles."},
- {id:"hat-sunburst-clip",name:"Sunburst Swordflower Clip",cost:72,rarity:"Legendary",desc:"A bright red flower clip with a tiny golden sword detail."},
- {id:"hat-voyage-straw",name:"Grand Voyage Straw Hat",cost:76,rarity:"Legendary",desc:"A sunny straw adventurer hat with a simple blue ribbon."},
- {id:"hat-snowflake-crown",name:"Aurora Snowflake Crown",cost:64,rarity:"Legendary",desc:"A delicate crown of icy blue crystals."},
- {id:"hat-fox-dango-hood",name:"Frosted Fox Dango Hood",cost:56,rarity:"Rare",desc:"A fluffy white hood decorated with three colorful sweets."}
+ {id:"hat-sunburst-clip",name:"Sunburst Swordflower Clip",cost:80,rarity:"Legendary",desc:"A bright red flower clip with a tiny golden sword detail."},
+ {id:"hat-voyage-straw",name:"Grand Voyage Straw Hat",cost:88,rarity:"Legendary",desc:"A sunny straw adventurer hat with a simple blue ribbon."},
+ {id:"hat-snowflake-crown",name:"Aurora Snowflake Crown",cost:100,rarity:"Legendary",desc:"A delicate crown of icy blue crystals."},
+ {id:"hat-fox-dango-hood",name:"Frosted Fox Dango Hood",cost:40,rarity:"Rare",desc:"A fluffy white hood decorated with three colorful sweets."}
 ];
 const keychains=[
  {id:"charm-gingerbread",name:"Gingerbread Buddy",cost:8,rarity:"Uncommon",desc:"A tiny gingerbread friend with a red bow."},
- {id:"charm-tree",name:"Mini Christmas Tree",cost:12,rarity:"Rare",desc:"A little decorated tree to bring extra sparkle."},
- {id:"charm-snowflake",name:"Frosty Snowflake",cost:12,rarity:"Rare",desc:"A bright icy-blue snowflake charm."},
- {id:"charm-snowman",name:"Pocket Snowman",cost:12,rarity:"Rare",desc:"A cheerful snowman who never melts."},
- {id:"charm-present",name:"Mystery Present",cost:16,rarity:"Rare",desc:"A tiny wrapped present. What could be inside?"},
- {id:"charm-star",name:"Wish Upon a Star",cost:20,rarity:"Legendary",desc:"A golden star for all your Christmas wishes."},
- {id:"charm-polar-bear",name:"Polar Bear Pal",cost:16,rarity:"Rare",desc:"A fluffy little polar bear with a warm scarf."},
- {id:"charm-santa",name:"Santa's Little Helper",cost:24,rarity:"Legendary",desc:"Santa himself, in miniature keychain form."},
- {id:"charm-goal-ball",name:"Blue Goal Soccer Charm",cost:18,rarity:"Uncommon",desc:"A tiny soccer ball surrounded by a bright blue goal aura."},
- {id:"charm-cream-puff",name:"Cream Puff Spell Charm",cost:20,rarity:"Rare",desc:"A happy cream puff with a few little magic stars."},
- {id:"charm-agent-family",name:"Secret Agent Family Charm",cost:24,rarity:"Rare",desc:"Three tiny undercover adventurers stick together."},
- {id:"charm-winter-whistle",name:"Winter Match Whistle",cost:20,rarity:"Uncommon",desc:"A silver whistle bundled up in a red snowflake scarf."},
- {id:"charm-snow-bento",name:"Snow Day Bento",cost:22,rarity:"Rare",desc:"A festive lunchbox with a snowman rice ball and star snacks."},
- {id:"charm-violet-orb",name:"Violet Energy Orb",cost:56,rarity:"Legendary",desc:"A mysterious violet charm with swirling sparks."},
- {id:"charm-ember-blade",name:"Ember Breathing Blade",cost:68,rarity:"Legendary",desc:"A tiny fantasy blade glowing with warm ember light."},
- {id:"charm-voyage-compass",name:"Grand Voyage Compass",cost:60,rarity:"Legendary",desc:"A golden compass for a brave winter explorer."},
- {id:"charm-treasure-map",name:"Snowbound Treasure Map",cost:52,rarity:"Rare",desc:"A folded map marked with a red X and frosty trails."},
- {id:"charm-dango",name:"Dango Trio",cost:48,rarity:"Rare",desc:"Three colorful sweet dumplings on a little skewer."}
+ {id:"charm-tree",name:"Mini Christmas Tree",cost:10,rarity:"Rare",desc:"A little decorated tree to bring extra sparkle."},
+ {id:"charm-snowflake",name:"Frosty Snowflake",cost:10,rarity:"Rare",desc:"A bright icy-blue snowflake charm."},
+ {id:"charm-snowman",name:"Pocket Snowman",cost:10,rarity:"Rare",desc:"A cheerful snowman who never melts."},
+ {id:"charm-present",name:"Mystery Present",cost:14,rarity:"Rare",desc:"A tiny wrapped present. What could be inside?"},
+ {id:"charm-star",name:"Wish Upon a Star",cost:80,rarity:"Legendary",desc:"A golden star for all your Christmas wishes."},
+ {id:"charm-polar-bear",name:"Polar Bear Pal",cost:14,rarity:"Rare",desc:"A fluffy little polar bear with a warm scarf."},
+ {id:"charm-santa",name:"Santa's Little Helper",cost:84,rarity:"Legendary",desc:"Santa himself, in miniature keychain form."},
+ {id:"charm-goal-ball",name:"Blue Goal Soccer Charm",cost:12,rarity:"Uncommon",desc:"A tiny soccer ball surrounded by a bright blue goal aura."},
+ {id:"charm-cream-puff",name:"Cream Puff Spell Charm",cost:14,rarity:"Rare",desc:"A happy cream puff with a few little magic stars."},
+ {id:"charm-agent-family",name:"Secret Agent Family Charm",cost:18,rarity:"Rare",desc:"Three tiny undercover adventurers stick together."},
+ {id:"charm-winter-whistle",name:"Winter Match Whistle",cost:12,rarity:"Uncommon",desc:"A silver whistle bundled up in a red snowflake scarf."},
+ {id:"charm-snow-bento",name:"Snow Day Bento",cost:16,rarity:"Rare",desc:"A festive lunchbox with a snowman rice ball and star snacks."},
+ {id:"charm-violet-orb",name:"Violet Energy Orb",cost:80,rarity:"Legendary",desc:"A mysterious violet charm with swirling sparks."},
+ {id:"charm-ember-blade",name:"Ember Breathing Blade",cost:100,rarity:"Legendary",desc:"A tiny fantasy blade glowing with warm ember light."},
+ {id:"charm-voyage-compass",name:"Grand Voyage Compass",cost:96,rarity:"Legendary",desc:"A golden compass for a brave winter explorer."},
+ {id:"charm-treasure-map",name:"Snowbound Treasure Map",cost:38,rarity:"Rare",desc:"A folded map marked with a red X and frosty trails."},
+ {id:"charm-dango",name:"Dango Trio",cost:34,rarity:"Rare",desc:"Three colorful sweet dumplings on a little skewer."}
 ];
 let catalogTab="outfits";
 const shopStock={
@@ -160,17 +160,17 @@ const shopStock={
 function stockForShop(tab){const ids=shopStock[shopkeeper]?.[tab]||[];const source=tab==="outfits"?outfits:tab==="hats"?hats:keychains;return ids.map(id=>source.find(v=>v.id===id)).filter(Boolean)}
 const outfits=[
  {id:"classic",name:"Classic Christmas",cost:0,rarity:"Starter",desc:"Cadence's cosy red Christmas coat.",preview:"cadence-idle"},
- {id:"emerald",name:"Evergreen Star",cost:32,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"cadence-idle-emerald"},
- {id:"snow",name:"Snow Princess",cost:48,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"cadence-idle-snow"},
+ {id:"emerald",name:"Evergreen Star",cost:24,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"cadence-idle-emerald"},
+ {id:"snow",name:"Snow Princess",cost:36,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"cadence-idle-snow"},
  {id:"starlight",name:"Starlight Cloak",cost:80,rarity:"Legendary",desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"},
- {id:"peppermint",name:"Peppermint Cocoa Coat",cost:96,rarity:"Rare",desc:"A candy-striped crimson coat with warm cocoa buttons.",preview:"cadence-idle-peppermint"},
- {id:"winterberry",name:"Winterberry Velvet",cost:112,rarity:"Rare",desc:"A plum velvet coat decorated with holly and gold.",preview:"cadence-idle-winterberry"},
- {id:"aurora-cat",name:"Aurora Cat Queen",cost:192,rarity:"Legendary",desc:"A cat-eared aurora gown with a sparkling tail.",preview:"cadence-idle-aurora-cat"},
- {id:"snowy-lynx",name:"Snowy Lynx Empress",cost:176,rarity:"Legendary",desc:"A silver-blue royal cape with fluffy lynx ears.",preview:"cadence-idle-snowy-lynx"},
- {id:"cozy-denim",name:"Cozy Cocoa Denim",cost:104,rarity:"Rare",desc:"A soft pink hoodie, cuffed jeans and bright winter sneakers.",preview:"cadence-idle-cozy-denim"},
- {id:"candy-cane-streetwear",name:"Candy Cane Streetwear",cost:128,rarity:"Rare",desc:"A festive varsity jacket with candy-striped sleeves and red sneakers.",preview:"cadence-idle-candy-cane-streetwear"},
- {id:"moonlit-sorceress",name:"Moonlit Sorceress",cost:224,rarity:"Legendary",desc:"A midnight violet coat-dress with silver stars and a crescent clasp.",preview:"cadence-idle-moonlit-sorceress"},
- {id:"grand-voyage",name:"Grand Voyage Adventurer",cost:240,rarity:"Legendary",desc:"A warm explorer jacket, sailor stripes and a golden compass clasp.",preview:"cadence-idle-grand-voyage"}
+ {id:"peppermint",name:"Peppermint Cocoa Coat",cost:56,rarity:"Rare",desc:"A candy-striped crimson coat with warm cocoa buttons.",preview:"cadence-idle-peppermint"},
+ {id:"winterberry",name:"Winterberry Velvet",cost:64,rarity:"Rare",desc:"A plum velvet coat decorated with holly and gold.",preview:"cadence-idle-winterberry"},
+ {id:"aurora-cat",name:"Aurora Cat Queen",cost:140,rarity:"Legendary",desc:"A cat-eared aurora gown with a sparkling tail.",preview:"cadence-idle-aurora-cat"},
+ {id:"snowy-lynx",name:"Snowy Lynx Empress",cost:120,rarity:"Legendary",desc:"A silver-blue royal cape with fluffy lynx ears.",preview:"cadence-idle-snowy-lynx"},
+ {id:"cozy-denim",name:"Cozy Cocoa Denim",cost:60,rarity:"Rare",desc:"A soft pink hoodie, cuffed jeans and bright winter sneakers.",preview:"cadence-idle-cozy-denim"},
+ {id:"candy-cane-streetwear",name:"Candy Cane Streetwear",cost:72,rarity:"Rare",desc:"A festive varsity jacket with candy-striped sleeves and red sneakers.",preview:"cadence-idle-candy-cane-streetwear"},
+ {id:"moonlit-sorceress",name:"Moonlit Sorceress",cost:132,rarity:"Legendary",desc:"A midnight violet coat-dress with silver stars and a crescent clasp.",preview:"cadence-idle-moonlit-sorceress"},
+ {id:"grand-voyage",name:"Grand Voyage Adventurer",cost:140,rarity:"Legendary",desc:"A warm explorer jacket, sailor stripes and a golden compass clasp.",preview:"cadence-idle-grand-voyage"}
 ];
 let levelSelectFromShop=false; let mode="title",level=1,player={x:80,y:0,vx:0,vy:0,face:1,ground:false},camera=0,keys={l:false,r:false},jump=false,frame=0,shopkeeper="kaycee",selected="classic",levelWidth=2200;
 const backgroundMusic=new Audio("./bg_music.aac");backgroundMusic.loop=true;backgroundMusic.preload="auto";backgroundMusic.volume=.28;let backgroundMusicStarted=false;
@@ -362,22 +362,22 @@ function drawCadence(){
    // The enlarged sprite's head sits slightly right of the old centre point.
    // Per-hat dimensions fit the enlarged sprite's 88×116 proportions.
    const hatSizes={
-     "hat-santa":[62,57,-20,6],"hat-reindeer":[68,59,-21,6],
-     "hat-snowman":[63,58,-21,6],"hat-elf":[64,58,-20,7],
-     "hat-penguin":[74,64,-22,5],"hat-bear":[74,55,-19,5],
-     "hat-cat":[72,56,-19,5],"hat-funny-reindeer":[78,62,-24,5],
-     "hat-frosted-beret":[64,54,-18,6],"hat-peppermint-bows":[68,50,-13,4],
-     "hat-blue-striker":[72,50,-16,5],"hat-scholar-cap":[70,60,-19,4],
-     "hat-night-agent":[70,50,-15,5],"hat-violet-circlet":[70,44,-12,5],
-     "hat-sunburst-clip":[54,54,-18,14],"hat-voyage-straw":[76,64,-25,5],
-     "hat-snowflake-crown":[72,48,-18,5],"hat-fox-dango-hood":[76,64,-22,5]
+     "hat-santa":[44,34,-17,7],"hat-reindeer":[48,34,-17,7],
+     "hat-snowman":[41,32,-15,7],"hat-elf":[44,33,-16,7],
+     "hat-penguin":[48,37,-19,7],"hat-bear":[47,30,-12,7],
+     "hat-cat":[45,29,-12,7],"hat-funny-reindeer":[49,36,-18,7],
+     "hat-frosted-beret":[46,34,-14,7],"hat-peppermint-bows":[45,30,-7,7],
+     "hat-blue-striker":[47,29,-8,7],"hat-scholar-cap":[46,31,-11,7],
+     "hat-night-agent":[49,28,-8,7],"hat-violet-circlet":[43,23,-3,7],
+     "hat-sunburst-clip":[26,25,-2,19],"hat-voyage-straw":[53,35,-15,7],
+     "hat-snowflake-crown":[46,27,-6,7],"hat-fox-dango-hood":[45,34,-14,7]
    };
-   const [wide,tall,yAdjust,xAdjust]=hatSizes[hat]||[60,52,-7,5];
+   const [wide,tall,yAdjust,xAdjust]=hatSizes[hat]||[46,32,-15,7];
    const hatX=sx+(sw-wide)/2+xAdjust;
     const hatY=sy+yAdjust;
     img(hat,hatX,hatY,wide,tall,player.face<0);
  }
-  if(charm&&A[charm]?.complete&&A[charm].naturalWidth)img(charm,player.x-camera+56,player.y+46,22,25);
+  if(charm&&A[charm]?.complete&&A[charm].naturalWidth)img(charm,player.x-camera+51,player.y+40,34,38);
 }
 function drawGround(){
  // One isolated snow-topped block is repeated edge-to-edge; no sprite-sheet neighbours.
