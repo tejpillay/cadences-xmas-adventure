@@ -99,7 +99,7 @@ const A={};
 const files=["level-westwood","shop-interior","shop-backdrop","level-background-clean","cadence-idle","cadence-walk-a","cadence-walk-b","cadence-jump","kaycee-sprite","aerith-sprite","lexy-portrait","cadence-portrait","kaycee-portrait","aerith-portrait","platform-stone","platform-ice","platform-fence","gift-red","gift-green","chest","coin","snowflake","icicles","snow-mound","tree","westwood-sign","snowman","spikes","preview-classic","preview-emerald","preview-snow","cadence-idle-emerald","cadence-idle-snow","cadence-idle-starlight","cadence-walk-a-emerald","cadence-walk-a-snow","cadence-walk-a-starlight","cadence-walk-b-emerald","cadence-walk-b-snow","cadence-walk-b-starlight","cadence-jump-emerald","cadence-jump-snow","cadence-jump-starlight","cadence-idle-peppermint","cadence-walk-a-peppermint","cadence-walk-b-peppermint","cadence-jump-peppermint","cadence-idle-winterberry","cadence-walk-a-winterberry","cadence-walk-b-winterberry","cadence-jump-winterberry","cadence-idle-aurora-cat","cadence-walk-a-aurora-cat","cadence-walk-b-aurora-cat","cadence-jump-aurora-cat","cadence-idle-snowy-lynx","cadence-walk-a-snowy-lynx","cadence-walk-b-snowy-lynx","cadence-jump-snowy-lynx",
 "hat-santa","hat-reindeer","hat-snowman","hat-elf","hat-penguin","hat-bear","hat-cat","hat-funny-reindeer",
 "charm-gingerbread","charm-tree","charm-snowflake","charm-snowman","charm-present","charm-star","charm-polar-bear","charm-santa","estate-home","westwood-mall","background-verlum","background-palm-lakes"];
-for(const f of files){A[f]=new Image();const crispCadence=/^cadence-(idle|walk-a|walk-b|jump)(?:-(peppermint|winterberry|aurora-cat|snowy-lynx))?$/.test(f);A[f].src=crispCadence?("artwork/outfits/"+f+".png"):((window.CADENCE_ART&&window.CADENCE_ART[f])||("artwork/"+f+".png"));}
+for(const f of files){A[f]=new Image();const crispCadence=/^cadence-(idle|walk-a|walk-b|jump)(?:-(emerald|snow|starlight|peppermint|winterberry|aurora-cat|snowy-lynx))?$/.test(f);A[f].src=crispCadence?("artwork/outfits/"+f+".png"):((window.CADENCE_ART&&window.CADENCE_ART[f])||("artwork/"+f+".png"));}
 const c=document.getElementById("game"),x=c.getContext("2d"),modal=document.getElementById("modal"),hint=document.getElementById("hint"),status=document.getElementById("status"),controls=document.getElementById("controls");
 const SAVE="cadence_christmas_jrpg_v3",defaults={presents:0,completed:[],digits:[],owned:["classic"],equipped:"classic",ownedHats:[],equippedHat:"",ownedKeychains:[],equippedKeychain:"",admin:false};
 let save;try{save={...defaults,...JSON.parse(localStorage.getItem(SAVE)||"{}")}}catch{save={...defaults}}
@@ -138,8 +138,8 @@ const shopStock={
 function stockForShop(tab){const ids=shopStock[shopkeeper]?.[tab]||[];const source=tab==="outfits"?outfits:tab==="hats"?hats:keychains;return ids.map(id=>source.find(v=>v.id===id)).filter(Boolean)}
 const outfits=[
  {id:"classic",name:"Classic Christmas",cost:0,rarity:"Starter",desc:"Cadence's cosy red Christmas coat.",preview:"cadence-idle"},
- {id:"emerald",name:"Evergreen Star",cost:32,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"preview-emerald"},
- {id:"snow",name:"Snow Princess",cost:48,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"preview-snow"},
+ {id:"emerald",name:"Evergreen Star",cost:32,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"cadence-idle-emerald"},
+ {id:"snow",name:"Snow Princess",cost:48,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"cadence-idle-snow"},
  {id:"starlight",name:"Starlight Cloak",cost:80,rarity:"Legendary",desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"},
  {id:"peppermint",name:"Peppermint Cocoa Coat",cost:96,rarity:"Rare",desc:"A candy-striped crimson coat with warm cocoa buttons.",preview:"cadence-idle-peppermint"},
  {id:"winterberry",name:"Winterberry Velvet",cost:112,rarity:"Rare",desc:"A plum velvet coat decorated with holly and gold.",preview:"cadence-idle-winterberry"},
@@ -323,7 +323,7 @@ function drawCadence(){
  let name=mode==="celebrate"?"cadence-jump":"cadence-idle";if(mode!=="celebrate"&&!player.ground)name="cadence-jump";else if(mode!=="celebrate"&&Math.abs(player.vx)>2)name=(Math.floor(frame/8)%2)?"cadence-walk-a":"cadence-walk-b";
  const variant=({classic:null,emerald:"emerald",snow:"snow",starlight:"starlight",peppermint:"peppermint",winterberry:"winterberry","aurora-cat":"aurora-cat","snowy-lynx":"snowy-lynx"})[save.equipped]??null;
  if(variant)name+="-"+variant;
- const im=A[name]||A[name.replace(/-(emerald|snow|starlight|peppermint|winterberry|aurora-cat|snowy-lynx)$/ ,"")];
+ const candidate=A[name],fallback=A[name.replace(/-(emerald|snow|starlight|peppermint|winterberry|aurora-cat|snowy-lynx)$/ ,"")];const im=candidate?.complete&&candidate.naturalWidth?candidate:fallback;
  // Draw larger while keeping Cadence's feet aligned with the original collision box.
  const sw=88,sh=116,sx=player.x-camera-10,sy=player.y-20;
  if(im&&im.complete&&im.naturalWidth){x.save();x.imageSmoothingEnabled=false;if(player.face<0){x.translate(sx+sw,sy);x.scale(-1,1);x.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,sw,sh)}else{x.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,sx,sy,sw,sh)}x.restore()}
