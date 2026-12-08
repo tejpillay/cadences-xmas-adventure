@@ -145,6 +145,7 @@ const outfits=[
 let levelSelectFromShop=false; let mode="title",level=1,player={x:80,y:0,vx:0,vy:0,face:1,ground:false},camera=0,keys={l:false,r:false},jump=false,frame=0,shopkeeper="kaycee",selected="classic",levelWidth=2200;
 const groundY=438;
 let platforms=[],gifts=[],hazards=[],exitX=2070,checkpointX=70,collectionPops=[],collectionSparks=[],celebrationUntil=0,celebrationFrame=0,rewardAfterCelebrate=null;
+const snowflakes=Array.from({length:58},()=>({x:Math.random()*960,y:Math.random()*540,r:1+Math.random()*2.1,speed:28+Math.random()*52,drift:9+Math.random()*20,phase:Math.random()*Math.PI*2,alpha:.28+Math.random()*.5}));
 // Data driven chapter layouts make each adventure feel distinct and let the
 // same movement, collision and rendering systems handle every level.
 const levelLayouts={
@@ -366,6 +367,7 @@ function draw(){
    img("snowman",1780-camera,336,68,90);
     x.fillStyle=level===3?"#342052":"#4d263f";x.fillRect(exitX-camera,320,80,118);x.strokeStyle=level===3?"#fff0a6":"#f5cb71";x.lineWidth=level===3?7:5;x.strokeRect(exitX-camera,320,80,118);
     x.fillStyle="#fff1cf";x.font="bold 17px Georgia";x.fillText(level===3?"STAR GATE":"EXIT",exitX-camera+(level===3?2:16),310);
+    drawSnowfall();
     if(mode==="celebrate"){
       const bob=-Math.max(0,Math.sin((frame-celebrationFrame)*.14))*58;
       x.save();x.translate(0,bob);
@@ -397,7 +399,20 @@ function draw(){
   }
    if(mode==="level"||mode==="celebrate"||mode==="digitReward")drawCollectedPops();
 }
+function updateSnowfall(dt){
+ for(const flake of snowflakes){
+  flake.phase+=dt*.9;flake.x+=Math.sin(flake.phase)*flake.drift*dt;flake.y+=flake.speed*dt;
+  if(flake.y>548){flake.y=-8;flake.x=Math.random()*960}
+  if(flake.x<-6)flake.x=966;else if(flake.x>966)flake.x=-6;
+ }
+}
+function drawSnowfall(){
+ x.save();
+ for(const flake of snowflakes){x.globalAlpha=flake.alpha;x.fillStyle="#fffdf5";x.beginPath();x.arc(flake.x,flake.y,flake.r,0,Math.PI*2);x.fill()}
+ x.restore();
+}
 function update(dt){
+  if(mode==="level"||mode==="celebrate"||mode==="digitReward")updateSnowfall(dt);
   collectionPops.forEach(p=>p.t+=dt*1000);collectionPops=collectionPops.filter(p=>p.t<850);
   collectionSparks.forEach(p=>{p.t+=dt*1000;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=100*dt});collectionSparks=collectionSparks.filter(p=>p.t<p.life);
   if(mode==="celebrate"&&performance.now()>=celebrationUntil){mode="digitReward";const r=rewardAfterCelebrate;rewardAfterCelebrate=null;if(r)panel(r.title,r.message,[{t:r.next,a:"digitContinue"}])}
