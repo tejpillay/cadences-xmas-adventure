@@ -65,7 +65,7 @@ button:disabled{opacity:.48;filter:grayscale(.6)}
  .catalog-footer{font-size:9px}
 }
 \n.code-error{color:#ffd0d0;min-height:1.2em;margin:.4rem 0}.panel input{box-sizing:border-box;width:100%;padding:14px 16px;border:2px solid #e8c77c;border-radius:12px;background:#101b35;color:#fff;font-size:20px;letter-spacing:.25em;text-align:center;margin:8px 0 14px}.panel input::placeholder{color:#b7b2c3;letter-spacing:normal}\n
-.christmas-code{display:block;margin:14px auto;padding:12px 16px;border:2px solid #f4d58b;border-radius:14px;background:#4b1d43;color:#ffe7a5;font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:.16em;text-align:center;white-space:nowrap}
+.christmas-code{display:block;margin:14px auto;padding:12px 16px;border:2px solid #f4d58b;border-radius:14px;background:#4b1d43;color:#ffe7a5;font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:.16em;text-align:center;white-space:nowrap}.ending-code{display:inline;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font-size:inherit;letter-spacing:normal;white-space:normal}
 .present-unlock{font-size:1.08em;font-weight:900;color:#111111;margin:12px 0}
 
 .catalog-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #8b5b52}
@@ -322,8 +322,8 @@ function enterShop(who){
 function locked(){mode="locked";controls.hidden=true;panel("The next adventure is not open yet",`Level ${level+1} unlocks on December ${23+level}. Replay this level or enter the testing passcode.`,[{t:"Enter testing passcode",a:"admin"},{t:"Replay this level",a:"replay",secondary:true},{t:"Back to shop",a:"lockedBack",secondary:true}])}
 function ending(){
  mode="ending";controls.hidden=true;
- const code="1 · 2 · 3";
- panel("Congratulations, Cadence! 🎄",`You did it! You completed your Great Christmas Adventure and collected all your secret code digits: <strong class="christmas-code">${code}</strong><p class="present-unlock">Use these digits, in this order, to unlock your real Christmas presents!</p> Merry Christmas, Cadence! We hope you love your surprise.`,[{t:"Play the adventure again",a:"start"},{t:"Title screen",a:"title",secondary:true}])
+ const code=[1,2,3].map(n=>save.digits.includes(String(n))?String(n):"•").join(" · ");
+ panel("Hooray, Cadence! You've done it! 🎄",`You've dashed through the snow, what a marvellous sight!<br>Collected your treasures and got everything right!<br>Three secret code digits, you've found them with glee:<br><strong class="christmas-code ending-code">${code}</strong> — as clever as clever can be!<br><br>Now take these three numbers, in order they'll go,<br>To unlock your real presents waiting below the tree!<br><br><strong>Merry Christmas, Cadence! 🎁</strong><br><br>May your day be filled with giggles and cheer,<br>And the most magical Christmas of the year!`,[{t:"Play the adventure again",a:"start"},{t:"Title screen",a:"title",secondary:true}])
 }
 function title(){
  mode="title";controls.hidden=true;
