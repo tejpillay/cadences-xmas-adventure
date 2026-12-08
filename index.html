@@ -111,24 +111,24 @@ save.completed=Array.isArray(save.completed)?save.completed:[];
 save.digits=Array.isArray(save.digits)?save.digits:[];
 const persist=()=>{localStorage.setItem(SAVE,JSON.stringify(save));status.textContent="🎁 "+save.presents+" presents"};
 const hats=[
- {id:"hat-santa",name:"Santa Hat",cost:3,desc:"A classic red hat with fluffy white trim."},
- {id:"hat-reindeer",name:"Reindeer Antlers",cost:4,desc:"Festive antlers with holly and a bright red bow."},
- {id:"hat-snowman",name:"Snowman Top Hat",cost:4,desc:"A tiny snowman joins Cadence on every adventure."},
- {id:"hat-elf",name:"Cheeky Elf Hat",cost:3,desc:"A curly green hat with a golden bell."},
- {id:"hat-penguin",name:"Penguin Hood",cost:5,desc:"A cosy penguin hood for chilly adventures."},
- {id:"hat-bear",name:"Cuddle Bear Ears",cost:4,desc:"Fluffy pink bear ears with a festive bow."},
- {id:"hat-cat",name:"Mischief Cat Ears",cost:4,desc:"A black cat-ear headband with a jingly bell."},
- {id:"hat-funny-reindeer",name:"Silly Reindeer",cost:5,desc:"A very silly reindeer hat with a wobbly tongue."}
+ {id:"hat-santa",name:"Santa Hat",cost:12,rarity:"Uncommon",desc:"A classic red hat with fluffy white trim."},
+ {id:"hat-reindeer",name:"Reindeer Antlers",cost:16,rarity:"Rare",desc:"Festive antlers with holly and a bright red bow."},
+ {id:"hat-snowman",name:"Snowman Top Hat",cost:16,rarity:"Rare",desc:"A tiny snowman joins Cadence on every adventure."},
+ {id:"hat-elf",name:"Cheeky Elf Hat",cost:12,rarity:"Uncommon",desc:"A curly green hat with a golden bell."},
+ {id:"hat-penguin",name:"Penguin Hood",cost:20,rarity:"Rare",desc:"A cosy penguin hood for chilly adventures."},
+ {id:"hat-bear",name:"Cuddle Bear Ears",cost:16,rarity:"Rare",desc:"Fluffy pink bear ears with a festive bow."},
+ {id:"hat-cat",name:"Mischief Cat Ears",cost:16,rarity:"Rare",desc:"A black cat-ear headband with a jingly bell."},
+ {id:"hat-funny-reindeer",name:"Silly Reindeer",cost:24,rarity:"Legendary",desc:"A very silly reindeer hat with a wobbly tongue."}
 ];
 const keychains=[
- {id:"charm-gingerbread",name:"Gingerbread Buddy",cost:2,desc:"A tiny gingerbread friend with a red bow."},
- {id:"charm-tree",name:"Mini Christmas Tree",cost:3,desc:"A little decorated tree to bring extra sparkle."},
- {id:"charm-snowflake",name:"Frosty Snowflake",cost:3,desc:"A bright icy-blue snowflake charm."},
- {id:"charm-snowman",name:"Pocket Snowman",cost:3,desc:"A cheerful snowman who never melts."},
- {id:"charm-present",name:"Mystery Present",cost:4,desc:"A tiny wrapped present. What could be inside?"},
- {id:"charm-star",name:"Wish Upon a Star",cost:4,desc:"A golden star for all your Christmas wishes."},
- {id:"charm-polar-bear",name:"Polar Bear Pal",cost:4,desc:"A fluffy little polar bear with a warm scarf."},
- {id:"charm-santa",name:"Santa's Little Helper",cost:5,desc:"Santa himself, in miniature keychain form."}
+ {id:"charm-gingerbread",name:"Gingerbread Buddy",cost:8,rarity:"Uncommon",desc:"A tiny gingerbread friend with a red bow."},
+ {id:"charm-tree",name:"Mini Christmas Tree",cost:12,rarity:"Rare",desc:"A little decorated tree to bring extra sparkle."},
+ {id:"charm-snowflake",name:"Frosty Snowflake",cost:12,rarity:"Rare",desc:"A bright icy-blue snowflake charm."},
+ {id:"charm-snowman",name:"Pocket Snowman",cost:12,rarity:"Rare",desc:"A cheerful snowman who never melts."},
+ {id:"charm-present",name:"Mystery Present",cost:16,rarity:"Rare",desc:"A tiny wrapped present. What could be inside?"},
+ {id:"charm-star",name:"Wish Upon a Star",cost:20,rarity:"Legendary",desc:"A golden star for all your Christmas wishes."},
+ {id:"charm-polar-bear",name:"Polar Bear Pal",cost:16,rarity:"Rare",desc:"A fluffy little polar bear with a warm scarf."},
+ {id:"charm-santa",name:"Santa's Little Helper",cost:24,rarity:"Legendary",desc:"Santa himself, in miniature keychain form."}
 ];
 let catalogTab="outfits";
 const shopStock={
@@ -137,10 +137,10 @@ const shopStock={
 };
 function stockForShop(tab){const ids=shopStock[shopkeeper]?.[tab]||[];const source=tab==="outfits"?outfits:tab==="hats"?hats:keychains;return ids.map(id=>source.find(v=>v.id===id)).filter(Boolean)}
 const outfits=[
- {id:"classic",name:"Classic Christmas",cost:0,desc:"Cadence's cosy red Christmas coat.",preview:"preview-classic"},
- {id:"emerald",name:"Evergreen Star",cost:8,desc:"A festive emerald coat with golden details.",preview:"preview-emerald"},
- {id:"snow",name:"Snow Princess",cost:12,desc:"A frosty blue winter outfit.",preview:"preview-snow"},
- {id:"starlight",name:"Starlight Cloak",cost:16,desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"}
+ {id:"classic",name:"Classic Christmas",cost:0,rarity:"Starter",desc:"Cadence's cosy red Christmas coat.",preview:"preview-classic"},
+ {id:"emerald",name:"Evergreen Star",cost:32,rarity:"Uncommon",desc:"A festive emerald coat with golden details.",preview:"preview-emerald"},
+ {id:"snow",name:"Snow Princess",cost:48,rarity:"Rare",desc:"A frosty blue winter outfit.",preview:"preview-snow"},
+ {id:"starlight",name:"Starlight Cloak",cost:80,rarity:"Legendary",desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"}
 ];
 let levelSelectFromShop=false; let mode="title",level=1,player={x:80,y:0,vx:0,vy:0,face:1,ground:false},camera=0,keys={l:false,r:false},jump=false,frame=0,shopkeeper="kaycee",selected="classic",levelWidth=2200;
 const backgroundMusic=new Audio("./bg_music.aac");backgroundMusic.loop=true;backgroundMusic.preload="auto";backgroundMusic.volume=.28;let backgroundMusicStarted=false;
@@ -151,9 +151,9 @@ const snowflakes=Array.from({length:58},()=>({x:Math.random()*960,y:Math.random(
 // Data driven chapter layouts make each adventure feel distinct and let the
 // same movement, collision and rendering systems handle every level.
 const levelLayouts={
- 1:{width:2200,exit:2070,platforms:[{x:0,y:438,w:2200},{x:520,y:365,w:210},{x:980,y:345,w:220},{x:1450,y:365,w:220}],optionalPlatforms:[{x:1120,y:275,w:130,optional:true},{x:1710,y:295,w:130,optional:true}],gifts:[{x:330,y:370},{x:650,y:300},{x:1080,y:280},{x:1540,y:300},{x:1850,y:370}],optionalGifts:[{x:1155,y:225,optional:true},{x:1785,y:245,optional:true}],hazards:[{x:820,y:438,w:90},{x:1320,y:438,w:90}]},
- 2:{width:2420,exit:2290,platforms:[{x:0,y:438,w:2420},{x:390,y:370,w:190},{x:760,y:320,w:180},{x:1110,y:365,w:190},{x:1510,y:305,w:190},{x:1900,y:360,w:190}],optionalPlatforms:[{x:930,y:255,w:135,optional:true},{x:1680,y:245,w:135,optional:true}],gifts:[{x:300,y:370},{x:455,y:315},{x:830,y:265},{x:1190,y:310},{x:1590,y:250},{x:2020,y:305}],optionalGifts:[{x:965,y:205,optional:true},{x:1715,y:195,optional:true}],hazards:[{x:650,y:438,w:95},{x:1000,y:438,w:110},{x:1390,y:438,w:100},{x:1790,y:438,w:110}]},
- 3:{width:2700,exit:2570,platforms:[{x:0,y:438,w:2700},{x:330,y:360,w:160},{x:650,y:300,w:160},{x:970,y:350,w:150},{x:1280,y:285,w:165},{x:1610,y:335,w:155},{x:1930,y:275,w:165},{x:2250,y:340,w:170}],optionalPlatforms:[{x:810,y:230,w:135,optional:true},{x:1450,y:215,w:135,optional:true},{x:2100,y:205,w:135,optional:true}],gifts:[{x:370,y:305},{x:690,y:245},{x:1015,y:295},{x:1335,y:230},{x:1660,y:280},{x:1980,y:220},{x:2310,y:285}],optionalGifts:[{x:845,y:180,optional:true},{x:1485,y:165,optional:true},{x:2135,y:155,optional:true}],hazards:[{x:540,y:438,w:95},{x:850,y:438,w:100},{x:1150,y:438,w:100},{x:1490,y:438,w:105},{x:1810,y:438,w:100},{x:2140,y:438,w:100}]}
+ 1:{width:3100,exit:2960,platforms:[{x:0,y:438,w:3100},{x:520,y:365,w:210},{x:980,y:345,w:220},{x:1450,y:365,w:220},{x:1950,y:365,w:200},{x:2320,y:335,w:210},{x:2670,y:365,w:220}],optionalPlatforms:[{x:1120,y:275,w:130,optional:true},{x:1710,y:295,w:130,optional:true},{x:2200,y:265,w:135,optional:true},{x:2760,y:255,w:135,optional:true}],gifts:[{x:330,y:370},{x:650,y:300},{x:1080,y:280},{x:1540,y:300},{x:1850,y:370},{x:2100,y:305},{x:2380,y:275},{x:2680,y:305},{x:2900,y:370}],optionalGifts:[{x:1155,y:225,optional:true},{x:1785,y:245,optional:true},{x:2240,y:210,optional:true},{x:2810,y:200,optional:true}],hazards:[{x:820,y:438,w:90},{x:1320,y:438,w:90},{x:2070,y:438,w:95},{x:2490,y:438,w:100},{x:2820,y:438,w:95}]},
+ 2:{width:3400,exit:3270,platforms:[{x:0,y:438,w:3400},{x:390,y:370,w:190},{x:760,y:320,w:180},{x:1110,y:365,w:190},{x:1510,y:305,w:190},{x:1900,y:360,w:190},{x:2250,y:330,w:190},{x:2630,y:300,w:190},{x:2990,y:355,w:190}],optionalPlatforms:[{x:930,y:255,w:135,optional:true},{x:1680,y:245,w:135,optional:true},{x:2210,y:235,w:135,optional:true},{x:2850,y:225,w:135,optional:true}],gifts:[{x:300,y:370},{x:455,y:315},{x:830,y:265},{x:1190,y:310},{x:1590,y:250},{x:2020,y:305},{x:2370,y:275},{x:2680,y:245},{x:3020,y:300},{x:3210,y:370}],optionalGifts:[{x:965,y:205,optional:true},{x:1715,y:195,optional:true},{x:2250,y:185,optional:true},{x:2890,y:175,optional:true}],hazards:[{x:650,y:438,w:95},{x:1000,y:438,w:110},{x:1390,y:438,w:100},{x:1790,y:438,w:110},{x:2150,y:438,w:100},{x:2520,y:438,w:105},{x:2890,y:438,w:100}]},
+ 3:{width:3800,exit:3670,platforms:[{x:0,y:438,w:3800},{x:330,y:360,w:160},{x:650,y:300,w:160},{x:970,y:350,w:150},{x:1280,y:285,w:165},{x:1610,y:335,w:155},{x:1930,y:275,w:165},{x:2250,y:340,w:170},{x:2560,y:315,w:170},{x:2890,y:280,w:170},{x:3210,y:330,w:170},{x:3510,y:360,w:150}],optionalPlatforms:[{x:810,y:230,w:135,optional:true},{x:1450,y:215,w:135,optional:true},{x:2100,y:205,w:135,optional:true},{x:2710,y:195,w:140,optional:true},{x:3340,y:210,w:140,optional:true}],gifts:[{x:370,y:305},{x:690,y:245},{x:1015,y:295},{x:1335,y:230},{x:1660,y:280},{x:1980,y:220},{x:2310,y:285},{x:2600,y:260},{x:2930,y:225},{x:3240,y:275},{x:3550,y:305}],optionalGifts:[{x:845,y:180,optional:true},{x:1485,y:165,optional:true},{x:2135,y:155,optional:true},{x:2755,y:145,optional:true},{x:3385,y:160,optional:true}],hazards:[{x:540,y:438,w:95},{x:850,y:438,w:100},{x:1150,y:438,w:100},{x:1490,y:438,w:105},{x:1810,y:438,w:100},{x:2140,y:438,w:100},{x:2490,y:438,w:105},{x:2810,y:438,w:105},{x:3130,y:438,w:105},{x:3440,y:438,w:105}]}
 };
 function img(name,dx,dy,dw,dh,flip=false){const im=A[name];if(im&&im.complete&&im.naturalWidth){x.save();if(flip){x.translate(dx+dw,dy);x.scale(-1,1);x.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,dw,dh)}else x.drawImage(im,dx,dy,dw,dh);x.restore()}}
 function drawIceHazard(h){
@@ -262,8 +262,8 @@ function catalog(){
     <button data-tab="keychains" class="${catalogTab==="keychains"?"active":""}">🔑 Keychains</button>
    </div>
    <div class="catalog-layout">
-    <div class="catalog-list">${list.map(v=>{const own=isOutfit?save.owned.includes(v.id):(catalogTab==="hats"?save.ownedHats:save.ownedKeychains).includes(v.id);const eq=isOutfit?save.equipped===v.id:(catalogTab==="hats"?save.equippedHat:save.equippedKeychain)===v.id;return `<button class="catalog-item ${v.id===selected?"chosen":""}" data-item="${v.id}"><img src="${isOutfit?A[v.preview].src:A[v.id].src}"><span><b>${v.name}</b><small>${eq?"✓ Equipped":own?"✓ Owned":v.cost+" 🎁"}</small></span></button>`}).join("")}</div>
-    <div class="item-preview"><div class="preview-label">${label}</div><img src="${previewSrc||""}" alt="${item.name} preview"><h3>${item.name}</h3><p>${item.desc}</p><div class="actions">
+    <div class="catalog-list">${list.map(v=>{const own=isOutfit?save.owned.includes(v.id):(catalogTab==="hats"?save.ownedHats:save.ownedKeychains).includes(v.id);const eq=isOutfit?save.equipped===v.id:(catalogTab==="hats"?save.equippedHat:save.equippedKeychain)===v.id;return `<button class="catalog-item ${v.id===selected?"chosen":""}" data-item="${v.id}"><img src="${isOutfit?A[v.preview].src:A[v.id].src}"><span><b>${v.name}</b><small>${eq?"✓ Equipped":own?"✓ Owned":(v.rarity? v.rarity+" · ":"")+v.cost+" 🎁"}</small></span></button>`}).join("")}</div>
+    <div class="item-preview"><div class="preview-label">${item.rarity?item.rarity+" · ":""}${label}</div><img src="${previewSrc||""}" alt="${item.name} preview"><h3>${item.name}</h3><p>${item.desc}</p><div class="actions">
       <button data-a="buyEquip" ${owned||save.presents<item.cost?"disabled":""}>${owned?"✓ Owned":save.presents<item.cost?"Need "+(item.cost-save.presents)+" more 🎁":"Buy & equip · "+item.cost+" 🎁"}</button>
       <button class="secondary" data-a="equip" ${!owned||equipped?"disabled":""}>${equipped?"Equipped":"Equip"}</button>
       ${!isOutfit&&equipped?'<button class="secondary" data-a="unequipAccessory">Unequip</button>':""}
@@ -357,12 +357,12 @@ function draw(){
    if(bg&&bg.complete&&bg.naturalWidth){for(let i=0;i<4;i++)x.drawImage(bg,0,0,bg.width,bg.height,i*960-camera*.12,0,960,540)}
    else {x.fillStyle="#172947";x.fillRect(0,0,960,540)}
    // Background scenery first: trees and sign sit behind the walkable terrain.
-   if(level===1){img("estate-home",-35-camera,48,800,390);img("westwood-mall",1130-camera,138,930,300)}
+   if(level===1){img("estate-home",-35-camera,48,800,390);img("westwood-mall",1450-camera,138,930,300)}
    // Walkable terrain is drawn afterwards so platforms cleanly cover tree roots.
    x.fillStyle="#15243c";x.fillRect(0,420,960,120);
     platforms.slice(1).forEach(p=>{for(let px=p.x;px<p.x+p.w;px+=100)img("platform-stone",px-camera,p.y,Math.min(100,p.x+p.w-px),60);if(p.optional){x.save();x.globalAlpha=.85;x.fillStyle="#93edff";x.fillRect(p.x-camera,p.y,p.w,6);x.fillStyle="#d9fbff";for(let q=0;q<p.w;q+=28){x.beginPath();x.moveTo(p.x-camera+q,p.y+1);x.lineTo(p.x-camera+q+7,p.y-7);x.lineTo(p.x-camera+q+14,p.y+1);x.fill()}x.restore()}});
    drawGround();
-    if(level===1){drawLocationSign(185,"LEAVING","WESTWOOD ESTATE",330,260,true);drawLocationSign(1370,"","WESTWOOD MALL",360,190,false)}
+    if(level===1){drawLocationSign(185,"LEAVING","WESTWOOD ESTATE",330,260,true);drawLocationSign(1660,"","WESTWOOD MALL",360,190,false)}
     else if(level===2)drawLocationSign(78,"ENTERING","VERLUM",300,260,true);
     else drawLocationSign(70,"ENTERING","PALM LAKES ESTATE",290,260,true);
     gifts.forEach(g=>{if(!g.t){img(g.optional?"gift-green":"gift-red",g.x-camera,g.y,42,42);x.shadowColor=g.optional?"#83efff":"#ffd76b";x.shadowBlur=14;x.fillStyle=g.optional?"#9df4ff":"#ffdc75";x.beginPath();x.arc(g.x-camera+21,g.y+20,3,0,7);x.fill();x.shadowBlur=0}});
