@@ -143,6 +143,8 @@ const outfits=[
  {id:"starlight",name:"Starlight Cloak",cost:16,desc:"A magical violet winter cloak.",preview:"cadence-idle-starlight"}
 ];
 let levelSelectFromShop=false; let mode="title",level=1,player={x:80,y:0,vx:0,vy:0,face:1,ground:false},camera=0,keys={l:false,r:false},jump=false,frame=0,shopkeeper="kaycee",selected="classic",levelWidth=2200;
+const backgroundMusic=new Audio("./bg_music.aac");backgroundMusic.loop=true;backgroundMusic.preload="auto";backgroundMusic.volume=.28;let backgroundMusicStarted=false;
+function startBackgroundMusic(){if(backgroundMusicStarted)return;backgroundMusicStarted=true;backgroundMusic.play().catch(()=>{backgroundMusicStarted=false})}
 const groundY=438;
 let platforms=[],gifts=[],hazards=[],exitX=2070,checkpointX=70,collectionPops=[],collectionSparks=[],celebrationUntil=0,celebrationFrame=0,rewardAfterCelebrate=null;
 const snowflakes=Array.from({length:58},()=>({x:Math.random()*960,y:Math.random()*540,r:1+Math.random()*2.1,speed:28+Math.random()*52,drift:9+Math.random()*20,phase:Math.random()*Math.PI*2,alpha:.28+Math.random()*.5}));
@@ -191,6 +193,7 @@ function setupLevel(n){
   hint.textContent=n===1?"Follow the trail or explore the icy-blue side platforms for bonus presents.":n===2?"The village trail is trickier now! Explore the optional blue ledges for bonus presents.":"The final trail is full of high ledges. Seek the optional blue platforms for bonus presents!";
 }
 function act(a){
+ startBackgroundMusic();
  if(a==="start")setupLevel(1);
  if(a==="replay")setupLevel(level);
  if(a==="levelSelect")levelSelect();
