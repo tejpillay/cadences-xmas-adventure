@@ -255,7 +255,7 @@ function act(a){
  if(a==="digitContinue"){if(level===3){ending();return}openLevelShop(level)}
  if(a==="lockedBack"){enterShop(shopkeeper)}
  if(a==="admin"){mode="adminCode";modal.className="";modal.innerHTML=`<div class="panel"><h2>Testing Passcode</h2><p>Enter the testing code to unlock every level for playtesting.</p><input id="testingCode" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit code" autocomplete="off"><div class="actions"><button data-a="adminSubmit">Unlock levels</button><button class="secondary" data-a="adminBack">Back</button></div><p id="codeError" class="code-error"></p></div>`;modal.querySelectorAll("button").forEach(b=>b.onclick=()=>act(b.dataset.a));modal.querySelector("#testingCode")?.focus()}
- if(a==="adminSubmit"){const code=modal.querySelector("#testingCode")?.value||"";if(code==="2525"){save.admin=true;save.completed=[1,2,3];save.digits=["1","2","3"];persist();levelSelect()}else{const e=modal.querySelector("#codeError");if(e)e.textContent="That code isn't correct. Please try again.";const f=modal.querySelector("#testingCode");if(f){f.value="";f.focus()}}}
+ if(a==="adminSubmit"){const code=modal.querySelector("#testingCode")?.value||"";if(code==="2525"){save.admin=true;save.completed=[1,2,3];save.digits=["6","2","2"];persist();levelSelect()}else{const e=modal.querySelector("#codeError");if(e)e.textContent="That code isn't correct. Please try again.";const f=modal.querySelector("#testingCode");if(f){f.value="";f.focus()}}}
  if(a==="adminBack"){if(levelSelectFromShop)openShopDialogue();else title()}
  if(a==="finish")ending();
  if(a==="title")title();
@@ -322,7 +322,8 @@ function enterShop(who){
 function locked(){mode="locked";controls.hidden=true;panel("The next adventure is not open yet",`Level ${level+1} unlocks on December ${23+level}. Replay this level or enter the testing passcode.`,[{t:"Enter testing passcode",a:"admin"},{t:"Replay this level",a:"replay",secondary:true},{t:"Back to shop",a:"lockedBack",secondary:true}])}
 function ending(){
  mode="ending";controls.hidden=true;
- const code=[1,2,3].map(n=>save.digits.includes(String(n))?String(n):"•").join(" · ");
+ const levelDigits={1:"6",2:"2",3:"2"};
+ const code=[1,2,3].map(n=>save.completed.includes(n)?levelDigits[n]:"•").join(" · ");
  panel("Hooray, Cadence! You've done it! 🎄",`You've dashed through the snow, what a marvellous sight!<br>Collected your treasures and got everything right!<br>Three secret code digits, you've found them with glee:<br><strong class="christmas-code ending-code">${code}</strong> — as clever as clever can be!<br><br>Now take these three numbers, in order they'll go,<br>To unlock your real presents waiting below the tree!<br><br><strong>Merry Christmas, Cadence! 🎁</strong><br><br>May your day be filled with giggles and cheer,<br>And the most magical Christmas of the year!`,[{t:"Play the adventure again",a:"start"},{t:"Title screen",a:"title",secondary:true}])
 }
 function title(){
@@ -332,10 +333,10 @@ function title(){
 }
 function complete(){
  if(mode!=="level")return;
- if(!save.completed.includes(level))save.completed.push(level);
- const digit=String(level);
- const isNewDigit=!save.digits.includes(digit);
- if(isNewDigit)save.digits.push(digit);
+ const isNewDigit=!save.completed.includes(level);
+ if(isNewDigit)save.completed.push(level);
+ const digit=({1:"6",2:"2",3:"2"})[level];
+ save.digits=[1,2,3].filter(n=>save.completed.includes(n)).map(n=>({1:"6",2:"2",3:"2"})[n]);
  persist();
  mode="celebrate";controls.hidden=true;clear();modal.innerHTML='<div class="celebrate-banner">✨ Level complete! ✨</div><div class="celebrate-sparkles" aria-hidden="true"><span class="celebrate-sparkle">✦</span><span class="celebrate-sparkle">✧</span><span class="celebrate-sparkle">✦</span><span class="celebrate-sparkle">✧</span></div>';celebrationFrame=frame;celebrationUntil=performance.now()+2300;
  const title=isNewDigit?`You unlocked code digit ${digit}!`:`You found digit ${digit} again!`;
