@@ -334,9 +334,7 @@ function drawCadence(){
   if(hat&&A[hat]?.complete&&A[hat].naturalWidth){
    // Anchor every accessory to Cadence's crown, not the full sprite bounds.
    // The enlarged sprite's head sits slightly right of the old centre point.
-   // Individual sizes account for the very different artwork silhouettes.
-   const hatSizes={
-     // Fit each accessory to the enlarged sprite's 88×116 head proportions.
+   // Per-hat dimensions fit the enlarged sprite's 88×116 proportions.
    const hatSizes={
      "hat-santa":[62,57,-20,6],"hat-reindeer":[68,59,-21,6],
      "hat-snowman":[63,58,-21,6],"hat-elf":[64,58,-20,7],
