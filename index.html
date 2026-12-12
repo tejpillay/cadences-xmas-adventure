@@ -325,8 +325,8 @@ function locked(){mode="locked";controls.hidden=true;panel("The next adventure i
 function ending(){
  mode="ending";controls.hidden=true;
  const levelDigits={1:"6",2:"2",3:"2",4:"5"};
- const code=[1,2,3,4].map(n=>save.completed.includes(n)?levelDigits[n]:"•").join(" · ");
- panel("Hooray, Cadence! You've done it! 🎄",`You've dashed through the snow, what a marvellous sight!<br>Collected your treasures and got everything right!<br>Three secret code digits, you've found them with glee:<br><strong class="christmas-code ending-code">${code}</strong> — as clever as clever can be!<br><br>Now take these three numbers, in order they'll go,<br>To unlock your real presents waiting below the tree!<br><br><strong>Merry Christmas, Cadence! 🎁</strong><br><br>May your day be filled with giggles and cheer,<br>And the most magical Christmas of the year!`,[{t:"Play the adventure again",a:"start"},{t:"Title screen",a:"title",secondary:true}])
+ const code="6 · 2 · 2 · 5";
+ panel("Hooray, Cadence! You've done it! 🎄",`You've dashed through the snow, what a marvellous sight!<br>Collected your treasures and got everything right!<br>Four secret code digits, you've found them with glee:<br><strong class="christmas-code ending-code">${code}</strong> — as clever as clever can be!<br><br>Now take these four numbers, in order they'll go,<br>To unlock your real presents awaiting below!<br><br><strong>Merry Christmas, Cadence! 🎁</strong><br><br>May your day be filled with giggles and cheer,<br>And the most magical Christmas of the year!`,[{t:"Play the adventure again",a:"start"},{t:"Title screen",a:"title",secondary:true}])
 }
 function title(){
  mode="title";controls.hidden=true;
@@ -400,7 +400,7 @@ function draw(){
     platforms.slice(1).forEach(p=>{for(let px=p.x;px<p.x+p.w;px+=100)img("platform-stone",px-camera,p.y,Math.min(100,p.x+p.w-px),60);if(p.optional){x.save();x.globalAlpha=.85;x.fillStyle="#93edff";x.fillRect(p.x-camera,p.y,p.w,6);x.fillStyle="#d9fbff";for(let q=0;q<p.w;q+=28){x.beginPath();x.moveTo(p.x-camera+q,p.y+1);x.lineTo(p.x-camera+q+7,p.y-7);x.lineTo(p.x-camera+q+14,p.y+1);x.fill()}x.restore()}});
    drawGround();
     if(level===1){drawLocationSign(185,"LEAVING","WESTWOOD ESTATE",330,260,true);drawLocationSign(1660,"","WESTWOOD MALL",360,190,false)}
-    else if(level===2)drawLocationSign(78,"ENTERING","VERLUM",300,260,true);
+    else if(level===2)drawLocationSign(78,"ENTERING","VERULAM",300,260,true);
     else drawLocationSign(70,"ENTERING",level===3?"PALM LAKES ESTATE":"CHRISTMAS GARDEN",310,260,true);
     gifts.forEach(g=>{if(!g.t){img(g.optional?"gift-green":"gift-red",g.x-camera,g.y,42,42);x.shadowColor=g.optional?"#83efff":"#ffd76b";x.shadowBlur=14;x.fillStyle=g.optional?"#9df4ff":"#ffdc75";x.beginPath();x.arc(g.x-camera+21,g.y+20,3,0,7);x.fill();x.shadowBlur=0}});
     hazards.forEach(drawIceHazard);
